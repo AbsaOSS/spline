@@ -26,13 +26,13 @@ module.exports = {
     target: 'node',
     entry: {
         'index': [
-            ...Glob.sync(`./src/main/index.ts`),
-            ...Glob.sync(`./src/modules/**/index.ts`),
+            ...Glob.sync(`./src/main/index.ts`, {'dotRelative': true}),
+            ...Glob.sync(`./src/modules/**/index.ts`, {'dotRelative': true}),
         ],
         'scripts/setup': './src/scripts/setup.ts',
         'scripts/teardown': './src/scripts/teardown.ts',
         ...(Object.fromEntries(
-            Glob.sync(`./src/aql/*.ts`, {'ignore': ['./src/aql/example.func.ts']})
+            Glob.sync(`./src/aql/*.ts`, {'ignore': ['./src/aql/example.func.ts'], 'dotRelative': true})
                 .map(path => [/.\/src\/(.*)\.ts/.exec(path)[1], path])
         )),
     },
