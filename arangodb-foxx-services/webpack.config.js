@@ -20,20 +20,19 @@ const Glob = require('glob')
 const CopyPlugin = require('copy-webpack-plugin')
 
 const dist = `${__dirname}/target/dist`
-const globSync = (pattern, options) => Glob.sync(pattern, {...options, dotRelative: true})
 
 module.exports = {
     mode: 'production',
     target: 'node',
     entry: {
         'index': [
-            ...globSync(`./src/main/index.ts`),
-            ...globSync(`./src/modules/**/index.ts`),
+            ...Glob.sync(`./src/main/index.ts`, {'dotRelative': true}),
+            ...Glob.sync(`./src/modules/**/index.ts`, {'dotRelative': true}),
         ],
         'scripts/setup': './src/scripts/setup.ts',
         'scripts/teardown': './src/scripts/teardown.ts',
         ...(Object.fromEntries(
-            globSync(`./src/aql/*.ts`, {'ignore': ['./src/aql/example.func.ts']})
+            Glob.sync(`./src/aql/*.ts`, {'ignore': ['./src/aql/example.func.ts'], 'dotRelative': true})
                 .map(path => [/.\/src\/(.*)\.ts/.exec(path)[1], path])
         )),
     },
