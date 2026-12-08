@@ -20,9 +20,7 @@ const Glob = require('glob')
 const CopyPlugin = require('copy-webpack-plugin')
 
 const dist = `${__dirname}/target/dist`
-const globSync = (pattern, options) => Glob.sync(pattern, options).map(path =>
-    path.startsWith('./') ? path : `./${path}`
-)
+const globSync = (pattern, options) => Glob.sync(pattern, {...options, dotRelative: true})
 
 module.exports = {
     mode: 'production',
