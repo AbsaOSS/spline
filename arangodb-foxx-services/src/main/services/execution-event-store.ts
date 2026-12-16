@@ -19,6 +19,7 @@ import { ExecPlanDetails, Progress } from '../../external/api.model'
 import { CollectionName, edge, WriteTxInfo } from '../persistence/model'
 import { store } from './store'
 import { aql, db } from '@arangodb'
+import { NotFound } from 'http-errors'
 import { withTimeTracking } from '../utils/common'
 import { TxManager } from './txm'
 
@@ -29,7 +30,7 @@ export function storeExecutionEvent(progress: Progress): void {
         const rtxInfo = TxManager.startRead()
         const ep = store.getDocByKey(CollectionName.ExecutionPlan, planKey, rtxInfo)
         if (!ep) {
-            throw Error(`Execution plan with ID ${planKey} not found`)
+            throw new NotFound(`Execution plan with ID ${planKey} not found`)
         }
         const {
             dataSourceName,
