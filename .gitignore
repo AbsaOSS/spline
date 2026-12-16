@@ -103,3 +103,6 @@ project/boot/
 
 # Node.js
 node_modules/
+
+# AI
+/graphify-out/
