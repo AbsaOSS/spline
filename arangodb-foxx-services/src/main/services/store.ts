@@ -15,7 +15,7 @@
  */
 
 import { CollectionName, ReadTxInfo, TxAwareDocument, WriteTxInfo } from '../persistence/model'
-import { db } from '@arangodb'
+import { db, errors } from '@arangodb'
 import { DocumentKey } from '../model'
 import Document = ArangoDB.Document
 import DocumentMetadata = ArangoDB.DocumentMetadata
@@ -46,7 +46,16 @@ function insertMany<T extends Record<string, unknown>>(docs: T[], colName: Colle
 }
 
 function getDocByKey<T extends Document>(colName: CollectionName, key: DocumentKey, rtxInfo: ReadTxInfo = undefined): T {
-    const doc = <T & TxAwareDocument>db._document(`${colName}/${key}`)
+    let doc: T & TxAwareDocument
+    try {
+        doc = <T & TxAwareDocument>db._document(`${colName}/${key}`)
+    }
+    catch (e) {
+        if (e.errorNum !== errors.ERROR_ARANGO_DOCUMENT_NOT_FOUND.code) {
+            throw e
+        }
+        doc = null
+    }
     return doc && rtxInfo && !TxManager.isVisibleFromTx(rtxInfo, doc)
         ? null // the doc is found, but is not visible from inside the given read transaction.
         : doc  // otherwise return the doc, or null if it's not there.
