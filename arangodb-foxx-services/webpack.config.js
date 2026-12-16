@@ -79,6 +79,7 @@ module.exports = {
     externals: [
         /^@arangodb(\/|$)/,
         'joi',
+        'http-errors',
     ],
     optimization: {
         minimize: true,

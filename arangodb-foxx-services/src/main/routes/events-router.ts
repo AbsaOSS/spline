@@ -76,4 +76,5 @@ eventsRouter
         })
     .body(['application/json'], 'Execution Event (Progress) JSON')
     .response(201, 'Execution event recorded')
+    .response(404, 'Execution plan not found for the given execution event')
     .summary('Record a new execution event')
