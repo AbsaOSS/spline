@@ -28,11 +28,13 @@
     <artifactId>parent-pom</artifactId>
     <packaging>pom</packaging>
 
+    <name>Spline Parent POM</name>
+
     <scm>
         <url>https://github.com/AbsaOSS/spline</url>
         <connection>${scm.connection}</connection>
         <developerConnection>${scm.developerConnection}</developerConnection>
-        <tag>HEAD</tag>
+        <tag>release/1.0.0-RC2-SNAPSHOT</tag>
     </scm>
 
     <version>1.1.0-SNAPSHOT</version>
@@ -54,6 +56,7 @@
         <scalatest.argLine.extra>
             --add-opens=java.base/java.util=ALL-UNNAMED
             --add-opens=java.base/sun.nio.ch=ALL-UNNAMED
+            --add-opens=java.base/sun.nio.fs=ALL-UNNAMED
             --add-opens=java.base/sun.net.www.protocol.jar=ALL-UNNAMED
             -Djava.security.manager=allow <!-- this is required since Java 17, to allow `System.setSecurityManager()` to be called -->
         </scalatest.argLine.extra>

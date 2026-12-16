@@ -28,6 +28,8 @@
     <artifactId>rest-gateway</artifactId>
     <packaging>war</packaging>
 
+    <name>Spline REST Gateway</name>
+
     <properties>
         <swagger.docs.path>${project.build.directory}/api/docs</swagger.docs.path>
         <dockerfile.imageName>spline-rest-server</dockerfile.imageName>
@@ -84,7 +86,7 @@
                     <arguments combine.children="append">
                         <argument>--add-opens=java.base/sun.net.www.protocol.jar=ALL-UNNAMED</argument>
                         <argument>-classpath</argument>
-                        <classpath/>
+                        <classpath />
                         <argument>za.co.absa.rapidgen.RapidGenCLI</argument>
                     </arguments>
                 </configuration>
